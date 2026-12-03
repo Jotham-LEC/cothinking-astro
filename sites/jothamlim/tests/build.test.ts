@@ -3,8 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { builtDir } from '../../../scripts/dist.mjs';
 
-const dist = path.resolve(__dirname, '../dist');
+const dist = builtDir(path.resolve(__dirname, '..'));
 const built = fs.existsSync(path.join(dist, 'index.html'));
 if (!built)
   console.warn('dist/ is missing: run `npm run build -w sites/jothamlim` first; the build tests are skipped.');
