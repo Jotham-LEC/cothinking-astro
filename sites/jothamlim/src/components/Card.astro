@@ -1,23 +1,19 @@
 ---
 // One note in the stream, as a timeline shows a post: a date badge linking to
-// the note, the type icon linking to that type's listing, then the post
-// whole (its text, its pictures, where it lives on Mastodon).
+// the note, the type icon linking to that type's listing, then the note whole.
 import { render, type CollectionEntry } from 'astro:content';
 import { badge, longDate } from '@garden/lib/dates.ts';
 import { urlOf } from '@garden/lib/load.ts';
 import Prose from '@garden/components/Prose.astro';
 import { site } from '@site/site.config.ts';
 import Icon from './Icon.astro';
-import NoteMedia from './NoteMedia.astro';
-import NoteSource from './NoteSource.astro';
-type Props = { note: CollectionEntry<'notes'>; eager?: boolean };
-const { note, eager = false } = Astro.props;
-const { type, title, date, media } = note.data;
+type Props = { note: CollectionEntry<'notes'> };
+const { note } = Astro.props;
+const { type, title, date } = note.data;
 const typeTitle = site.collections.notes.types[type as keyof typeof site.collections.notes.types] ?? type;
 const url = urlOf(note);
 const posted = badge(date);
 const { Content } = await render(note);
-const hasContent = (note.body ?? '').trim() !== '';
 ---
 
 <article class="grid gap-4 sm:grid-cols-[3.5rem_minmax(0,1fr)]" data-type={type} aria-label={title}>
@@ -41,12 +37,8 @@ const hasContent = (note.body ?? '').trim() !== '';
     </a>
   </div>
   <div class="rounded-site border-rule bg-bg-elev flex flex-col gap-4 overflow-hidden border px-6 py-5">
-    {hasContent && (
-      <Prose>
-        <Content />
-      </Prose>
-    )}
-    <NoteMedia media={media} eager={eager} />
-    <NoteSource note={note} />
+    <Prose>
+      <Content />
+    </Prose>
   </div>
 </article>
