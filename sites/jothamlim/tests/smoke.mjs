@@ -1,6 +1,6 @@
 // jothamlim.com's smoke steps (`npm run smoke`, against `astro preview` on
 // PREVIEW_URL, else :4331): console errors, the theme toggle, reader mode,
-// code blocks and their copy button, the Pagefind palette (over an open
+// code blocks and their copy button, the portfolio's jump links and width, the Pagefind palette (over an open
 // drawer too), Explorer folders, the graph and its resize, the keys card
 // (with the drawer open too), heading anchors, the notes stream, the 404's
 // suggestions, and the drawer below lg, with and without JavaScript. With
@@ -82,6 +82,18 @@ async function run({ page, BASE, check, shots }) {
   await folder.click();
   const after = await page.locator('#explorer li[data-path="/notes"]').getAttribute('class');
   check('explorer folder toggles', before !== after);
+
+  // The portfolio: each jump link has its section, and it fits a phone.
+  await page.goto(`${BASE}/projects`, { waitUntil: 'networkidle' });
+  const jumps = await page
+    .locator('[data-jump]')
+    .evaluateAll((links) => links.map((a) => document.querySelector(a.getAttribute('href'))?.tagName ?? null));
+  check('portfolio jump links reach their sections', jumps.length > 0 && jumps.every((t) => t === 'H2'), `${jumps}`);
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 360, height: 740 });
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  check('portfolio fits a phone', width <= 360, `${width}px`);
+  if (viewport) await page.setViewportSize(viewport);
 
   // Graph (a page with links), and its resize when the rail changes width.
   await page.goto(`${BASE}/career`, { waitUntil: 'networkidle' });

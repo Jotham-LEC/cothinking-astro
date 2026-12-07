@@ -1,14 +1,34 @@
 ---
-title: Command-and-control workbench
+title: AI marketing workbench
+description: Where I work with an AI agent to produce a marketing department's reports, press kits and campaigns.
 date: 2026-09-23
-updated: 2026-10-03T16:29:26+00:00
+updated: 2026-12-07
+category: marketing-systems
+order: 1
+role: Design and development
+client: A B2B market-intelligence company
+ai: assisted
 ---
 
-A repository where I sit with an agent to think and to produce deliverables. It does two things: it reads the team's chat and documents, and it builds projects. A project is a dated folder that yields an HTML report for the website, a press or client kit as a PDF, or working notes. Nothing runs on a schedule, and nothing dispatches anywhere.
+A workspace where I sit with an AI agent to plan and produce marketing. The department I run is small, and this is how it puts out the work of a larger one: industry reports, press kits, client documents and whole campaigns, such as [[PDRN skincare in China]].
+
+## What it does
+
+- **Reads the team's chat and documents**, so a brief starts from what people have already said.
+- **Builds the deliverables.** A project is a dated folder that yields an HTML report for the website, a press or client kit as a PDF, or working notes.
+- **Waits for me.** Nothing runs on a schedule, and nothing is sent from here.
+
+Outreach has its own repository: cold email, a LinkedIn ladder and journalist PR run off one shared ledger, so nobody is contacted twice. The cold email sends from an isolated domain, which carries a zero-JavaScript credibility page.
+
+## How the documents are made
+
+The org-mode to LaTeX to PDF pipeline is the part I like most. There are two kits, each a single `.sty` that travels with the document so that an archived project still builds years later. The press kit is a letterhead and a Q&A, where a level-one headline becomes a numbered question and seven named blocks become callouts. The industry-report kit is a consulting-house PDF, where a numbered headline is a chapter that opens on its own page and exhibits never float.
+
+Figures come from seaborn in the house palette, as vector PDF and PNG side by side, so Emacs previews them inline and the PDF stays sharp. XeLaTeX sets Inter and inline Chinese, and social cards go the same way, LaTeX to PDF to PNG. I built a Typst twin, compared the two on one sample, and chose LaTeX.
+
+## How it stays small
 
 It grew into an orchestrator for ten services first, with 22 skills, 45 tools, 16 SDKs, a venv, a linter and a test suite, and the machinery stayed after the jobs left. A written spec stripped it back to the two jobs above and put the rest on an archive branch.
-
-## Constraints
 
 Every spec here carries a constraints table, and breaking a row needs a dated amendment that says why.
 
@@ -23,12 +43,6 @@ Every spec here carries a constraints table, and breaking a row needs a dated am
 | C7 | No cross-repo coupling. |
 | C8 | No build step. |
 
-## Document kits
-
-The org-mode to LaTeX to PDF pipeline is the part I like most. There are two kits, each a single `.sty` that travels with the document so that an archived project still builds years later. The press kit is a letterhead and a Q&A, where a level-one headline becomes a numbered question and seven named blocks become callouts. The industry-report kit is a consulting-house PDF, where a numbered headline is a chapter that opens on its own page and exhibits never float.
-
-Figures come from seaborn in the house palette, as vector PDF and PNG side by side, so Emacs previews them inline and the PDF stays sharp. XeLaTeX sets Inter and inline Chinese, and social cards go the same way, LaTeX to PDF to PNG. I built a Typst twin, compared the two on one sample, and chose LaTeX.
-
 ## Links
 
-The repository is private. The facts it reads live in the [[Single source of truth|single source of truth]], and the [wedding command centre](/projects#personal) is the same pattern at home.
+The repository is private. The facts it reads live in the [[Marketing knowledge base|knowledge base]], and the [wedding command centre](/projects/smaller-projects#personal) is the same pattern at home.

@@ -30,9 +30,22 @@ const notes = defineCollection({
       .strict(),
 });
 
+// The portfolio. `role` is what I did, `client` who it was for, and `ai` whether AI helped make it
+// (`none` says it did not; unset says nothing): components/ProjectFacts.astro prints them.
 const projects = defineCollection({
   loader: loader('projects'),
-  schema: ({ image }) => z.object({ ...base(image), ...dated }).strict(),
+  schema: ({ image }) =>
+    z
+      .object({
+        ...base(image),
+        ...dated,
+        category: z.enum(Object.keys(site.collections.projects.categories)),
+        order: z.number().int().optional(),
+        role: z.string().optional(),
+        client: z.string().optional(),
+        ai: z.enum(['assisted', 'none']).optional(),
+      })
+      .strict(),
 });
 
 const publications = defineCollection({

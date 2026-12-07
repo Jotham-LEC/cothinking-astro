@@ -1,0 +1,23 @@
+---
+// What a reader wants first from a project's page: my role, who it was for, when, and whether AI helped make it.
+import type { CollectionEntry } from 'astro:content';
+import { year } from '@garden/lib/dates.ts';
+import { aiLabels } from '@site/lib/projects.ts';
+type Props = { project: CollectionEntry<'projects'> };
+const { role, client, date, ai } = Astro.props.project.data;
+const facts = [
+  ['My role', role],
+  ['For', client],
+  ['Year', year(date)],
+  ['AI use', ai && aiLabels[ai]],
+].filter(([, value]) => value);
+---
+
+<dl class="border-rule mb-8 grid grid-cols-2 gap-x-6 gap-y-3 border-y py-4 font-sans text-sm">
+  {facts.map(([name, value]) => (
+    <div>
+      <dt class="text-muted text-xs">{name}</dt>
+      <dd class="text-heading font-semibold">{value}</dd>
+    </div>
+  ))}
+</dl>

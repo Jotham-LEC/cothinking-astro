@@ -1,19 +1,147 @@
 ---
-// /projects: the landing page's text, then every project newest first.
-import { getEntry, render } from 'astro:content';
+// /projects, the portfolio: the landing page's text, a link to each category,
+// then the categories (site.config.ts, in order). Campaigns, websites and
+// videos are picture cards, the rest rows. The journalism is its own
+// collection, so its section, after the videos, is written here.
+import { getCollection, getEntry, render } from 'astro:content';
+import { year } from '@garden/lib/dates.ts';
+import { groupByCategory } from '@garden/lib/explorer.ts';
+import { describeEntry, urlOf } from '@garden/lib/load.ts';
 import Entry from '@garden/components/Entry.astro';
-import ArchiveRow from '@garden/components/ArchiveRow.astro';
+import HeadingLink from '@garden/components/HeadingLink.astro';
+import ProjectCard from '@site/components/ProjectCard.astro';
 import { newestFirst } from '@site/lib/listing.ts';
+import { site } from '@site/site.config.ts';
+import theEdge from '@site/assets/media/projects/elsewhere/the-edge.jpg';
+import ultimateCircle from '@site/assets/media/projects/elsewhere/ultimate-circle.webp';
+
 const landing = (await getEntry('pages', 'projects'))!;
 const { Content, headings } = await render(landing);
-const listing = await newestFirst('projects');
+const projects = await Promise.all(
+  (await getCollection('projects', (e) => !e.data.draft)).map(async (page) => ({
+    page,
+    description: await describeEntry(page),
+  })),
+);
+const groups = groupByCategory(projects, site.collections.projects.categories, ({ page }) => page.data);
+const CARDS = ['campaigns', 'websites', 'videos'];
+
+const articles = (await newestFirst('publications')).filter((p) => p.data.outlet === 'the-edge').length;
+const picks = (
+  await Promise.all(
+    [
+      'cover-story-the-dark-web-rises',
+      'cover-story-is-our-data-truly-safe',
+      'cover-story-malaysian-tech-companies-and-the-alibaba-effect',
+      'china-retailers-spruce-stores-price-wars-persist',
+    ].map((id) => getEntry('publications', id)),
+  )
+).filter((p) => p !== undefined);
+
+const sections = groups.map(({ handle, title }) => ({ id: handle, title }));
+sections.splice(sections.findIndex((s) => s.id === 'videos') + 1, 0, { id: 'writing', title: 'Writing' });
+const meta = (page: (typeof projects)[number]['page']) =>
+  [page.data.client, year(page.data.date)].filter(Boolean).join(' · ');
 ---
 
-<Entry entry={landing} headings={headings}>
+<Entry
+  entry={landing}
+  headings={headings}
+  extraHeadings={sections.map((s) => ({ level: 2, id: s.id, text: s.title }))}
+>
   <Content />
-  <ul slot="after-body" class="not-prose list-none p-0" data-archive>
-    {listing.map((piece) => (
-      <ArchiveRow entry={piece} />
-    ))}
-  </ul>
+  <Fragment slot="after-body">
+    <nav class="not-prose mt-6" aria-label="Kinds of work">
+      <ul class="flex flex-wrap gap-2 font-sans text-sm">
+        {sections.map((s) => (
+          <li>
+            <a
+              class="border-subtle text-heading hover:border-accent hover:text-accent inline-block rounded-full border px-3 py-1.5 no-underline pointer-coarse:py-2.5"
+              href={`#${s.id}`}
+              data-jump
+            >
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {sections.map(({ id, title }, i) => {
+      const entries = groups.find((g) => g.handle === id)?.entries ?? [];
+      return (
+        <>
+          <h2 id={id}>
+            <HeadingLink id={id} title={title} />
+          </h2>
+          {id === 'writing' ? (
+            <div class="not-prose grid gap-6 sm:grid-cols-2">
+              <ul>
+                <ProjectCard
+                  href="/publications"
+                  title="Journalism and press"
+                  description={`${articles} of my articles for The Edge Malaysia, the magazines I wrote for, and where I'm quoted.`}
+                  image={theEdge}
+                  meta="The Edge Malaysia and others"
+                />
+              </ul>
+              <ul class="border-rule divide-rule divide-y self-start border-y">
+                {picks.map((p) => (
+                  <li class="py-3">
+                    <a class="text-accent font-sans font-semibold" href={urlOf(p)}>
+                      {p.data.title}
+                    </a>
+                    <p class="text-muted font-sans text-xs">
+                      {p.data.outlet === 'press-mentions' ? 'Retail Asia, quoting me' : 'The Edge Malaysia'} ·{' '}
+                      {year(p.data.date)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : CARDS.includes(id) ? (
+            <ul class="not-prose grid gap-6 sm:grid-cols-2">
+              {entries.map(({ page, description }, n) => (
+                <ProjectCard
+                  href={urlOf(page)}
+                  title={page.data.title}
+                  description={description}
+                  image={page.data.image}
+                  meta={meta(page)}
+                  ai={page.data.ai}
+                  priority={i === 0 && n === 0}
+                  wide={entries.length === 1}
+                />
+              ))}
+              {id === 'websites' && (
+                <ProjectCard
+                  href={`${site.otherSite.url}/work/ultimate-circle`}
+                  title="Ultimate Circle"
+                  description="A catalogue of about 400 products for a kitchen-equipment distributor, after I recovered its accounts from the old vendor."
+                  image={ultimateCircle}
+                  meta="CoThinking client · 2026"
+                  ai="assisted"
+                />
+              )}
+            </ul>
+          ) : (
+            <ul class="not-prose border-rule divide-rule divide-y border-y">
+              {entries.map(({ page, description }) => (
+                <li class="py-4">
+                  <a class="text-accent font-sans font-semibold" href={urlOf(page)}>
+                    {page.data.title}
+                  </a>
+                  {description && <p class="mt-1">{description}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+          {id === 'websites' && (
+            <p>
+              <a href={`${site.otherSite.url}/work`}>More client websites, on CoThinking's Work page</a>
+            </p>
+          )}
+        </>
+      );
+    })}
+  </Fragment>
 </Entry>

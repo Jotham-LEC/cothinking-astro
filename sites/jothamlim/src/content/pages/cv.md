@@ -6,4 +6,4 @@ order: 7
 ---
 <p><a class="button" href="/resume/jotham-lim-resume.pdf" download>Download my resume (PDF)</a></p>
 
-Resume generated on 2026-10-20. My full background, with the roles, education and credentials, is on [[Career]].
+Resume generated on 2026-10-20. My full background, with the roles, education and credentials, is on [[Career]]. The work itself is in my [[Projects|portfolio]].

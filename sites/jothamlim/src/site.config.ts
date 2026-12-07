@@ -26,7 +26,22 @@ export const site = {
       types: { text: 'Text', photo: 'Photo' },
       graphColour: 2,
     },
-    projects: { title: 'Projects', landing: 'projects', article: true, order: 'date', graphColour: 4 },
+    // The portfolio: /projects shows these categories in this order, with the journalism after the videos.
+    projects: {
+      title: 'Projects',
+      landing: 'projects',
+      article: true,
+      order: 'date',
+      explorer: 'by-category',
+      categories: {
+        campaigns: 'Campaigns',
+        websites: 'Websites',
+        videos: 'Videos',
+        'marketing-systems': 'Marketing systems',
+        'open-source': 'Open source and tools',
+      },
+      graphColour: 4,
+    },
     publications: {
       title: 'Publications',
       landing: 'publications',
@@ -45,7 +60,10 @@ export const site = {
       { entry: 'pages/projects' },
       { entry: 'pages/publications' },
     ],
-    header: [{ title: 'Work with me', url: 'https://cothink.ing' }],
+    header: [
+      { title: 'Portfolio', url: '/projects' },
+      { title: 'Work with me', url: 'https://cothink.ing' },
+    ],
     footer: [],
   },
   // The old site's addresses and where they go (Astro writes each as a meta-refresh page; the

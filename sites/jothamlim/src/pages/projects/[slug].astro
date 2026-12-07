@@ -1,8 +1,9 @@
 ---
-// An entry of the projects collection: nothing but the page.
+// An entry of the projects collection: the page, its facts under the title.
 import type { InferGetStaticPropsType } from 'astro';
 import { getCollection, render } from 'astro:content';
 import Entry from '@garden/components/Entry.astro';
+import ProjectFacts from '@site/components/ProjectFacts.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects', (e) => !e.data.draft);
@@ -14,5 +15,6 @@ const { Content, headings } = await render(entry);
 ---
 
 <Entry entry={entry} headings={headings}>
+  <ProjectFacts slot="after-title" project={entry} />
   <Content />
 </Entry>

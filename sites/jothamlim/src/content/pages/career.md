@@ -24,9 +24,9 @@ My background spans media and journalism, data science, and film production. I l
 
 My one-page resume is on [[Resume]], as a PDF to download.
 
-## Projects
+## Portfolio
 
-I also build things: the tooling that runs a marketing department, websites and IT through [[CoThinking]] (see [[Ultimate Circle]]), and open source. See [[Projects]].
+My [[Projects|portfolio]] shows the work by kind: campaigns, websites, videos, writing, marketing systems and open source. Client websites and IT are through [[CoThinking]] (see [[Ultimate Circle]]).
 
 ## Education
 

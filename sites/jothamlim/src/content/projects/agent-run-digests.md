@@ -1,10 +1,18 @@
 ---
-title: Agent-run digests
+title: Automated lead and chat digests
+description: Two AI agents that send sales a weekly shortlist of the best leads, and me a morning brief from fifty chat groups.
 date: 2026-09-21
-updated: 2026-10-03T16:29:26+00:00
+updated: 2026-12-07
+category: marketing-systems
+order: 3
+role: Design and development
+client: A B2B market-intelligence company
+ai: assisted
 ---
 
-Two bots that run unattended on an always-on container. Neither has an LLM API key or a cron entry; a scheduled agent session wakes on the box, reads a skill file and follows it. The code is a deterministic collector on one side and a deterministic sender on the other, and the judgement in between is the agent's.
+Two AI agents that do the reading nobody has time for. One picks the few report downloads worth a salesperson's time and posts a weekly shortlist to the sales team. The other reads fifty internal chat groups and emails a short morning brief.
+
+## What they do
 
 **Lead digest.** Gated industry reports produce download leads, most of them junk, so they never reached sales. The Laravel site enriches and scores each one and exposes candidates over an HMAC-signed API, and the agent applies a written rubric, keeps at most five, writes a one-line justification for each and posts a card to the sales group on Feishu. From the rubric:
 
@@ -12,7 +20,9 @@ Two bots that run unattended on an always-on container. Neither has an LLM API k
 
 **Chat digest.** The overseas signal sits inside fifty internal chat groups, most of them domestic or operational. The agent reads the window since the last report, keeps what matters to one department, and writes a plain-text brief in fixed line shapes, which a shell script renders and mails.
 
-## Decisions
+## How they work
+
+Two bots that run unattended on an always-on container. Neither has an LLM API key or a cron entry; a scheduled agent session wakes on the box, reads a skill file and follows it. The code is a deterministic collector on one side and a deterministic sender on the other, and the judgement in between is the agent's.
 
 - **Sends fail closed.** A real send raises unless an allow flag is set, and only the box sets it. The flag is not in the template, so a laptop is read-only by default.
 - **The ledger is in git**, and the box's copy is authoritative. After each send the agent commits `ledger: 3 lead(s) sent 2026-09-21` and pushes, because an unpushed ledger is the failure it exists to prevent.
@@ -22,4 +32,4 @@ Two bots that run unattended on an always-on container. Neither has an LLM API k
 
 ## Links
 
-The repositories are private. The facts in the rubric come from the [[Single source of truth|single source of truth]].
+The repositories are private. The facts in the rubric come from the [[Marketing knowledge base|knowledge base]].

@@ -1,8 +1,13 @@
 ---
 title: greyline
+description: A live world-time wallpaper for Linux desktops, after the ThinkPad World Time desktop.
 date: 2026-09-10
-updated: 2026-10-03T16:29:26+00:00
+updated: 2026-12-07
 image: ../../assets/media/projects/greyline/hero.png
+category: open-source
+order: 3
+role: Design and development
+ai: assisted
 ---
 
 ![greyline on a dark theme: a world map with city clocks and a day/night terminator](../../assets/media/projects/greyline/hero.png)

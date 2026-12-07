@@ -1,10 +1,15 @@
 ---
 title: laravel-offsite-backup
-description: A Deployer recipe and hardened preset for spatie/laravel-backup, with pre-flight checks and restore drills run off the server.
+description: Backups for Laravel apps that are checked before they run and proved by restoring them.
 date: 2026-10-07
-updated: 2026-10-08T09:28:46+00:00
+updated: 2026-12-07
+category: open-source
+order: 2
+role: Design and development
+ai: assisted
 ---
-spatie/laravel-backup takes the backups. This package is what I kept rebuilding around it on each app I deploy, after finding out, one app at a time, that "we have backups" was not true.
+
+A package that makes sure a Laravel app's backups exist and can be restored. spatie/laravel-backup takes the backups; this is what I kept rebuilding around it on each app I deploy, after finding out, one app at a time, that "we have backups" was not true.
 
 Every failure it guards against happened in production: a backup scheduled where nothing ran the scheduler; a scheduler running as `www-data` that could not read `.env`, so the backup stopped at the first unreadable directory; a PHP whose zip library had no AES; a size cap that quietly deleted the monthly backups the retention promised to keep; storage skipped because Deployer makes it a symlink; checksums Backblaze B2 rejects; a dump no restore could read because `pg_dump` was newer than the server.
 
@@ -13,7 +18,7 @@ Every failure it guards against happened in production: a backup scheduled where
 - **`offsite:verify`** is a restore drill run on my own machine, not the server: it downloads the newest backup, decrypts it and restores the dumps into throwaway databases.
 - **The Deployer recipe** writes the settings into `.env` from 1Password with one approval per run, or from Doppler, files or the environment, and installs the scheduler without running it twice.
 
-Every archive is encrypted with its app's own password and carries a manifest of what was backed up, what was skipped and why. It backs up this site and every app I deploy. MIT-licensed.
+Every archive is encrypted with its app's own password and carries a manifest of what was backed up, what was skipped and why. It backs up every Laravel app I deploy. MIT-licensed.
 
 ## Links
 
