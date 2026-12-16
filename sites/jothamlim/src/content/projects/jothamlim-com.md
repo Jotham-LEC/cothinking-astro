@@ -1,6 +1,6 @@
 ---
 title: jothamlim.com
-description: "This website and cothink.ing: two fast, static sites built from one shared codebase."
+description: "This website and cothinking.com.my: two fast, static sites built from one shared codebase."
 date: 2026-09-28
 updated: 2026-12-07
 category: websites
@@ -11,7 +11,7 @@ ai: assisted
 image: ../../assets/media/projects/jothamlim-com/home.webp
 ---
 
-This website, and [[CoThinking]]'s next door: two sites built from one shared codebase. This one is my digital garden, where pages link to each other as notes do. cothink.ing is the business site of my web, IT and marketing practice.
+This website, and [[CoThinking]]'s next door: two sites built from one shared codebase. This one is my digital garden, where pages link to each other as notes do. cothinking.com.my is the business site of my web, IT and marketing practice.
 
 ![The home page of jothamlim.com: the site's pages on the left, my profile in the middle, and a graph of linked pages on the right](../../assets/media/projects/jothamlim-com/home.webp)
 
@@ -24,7 +24,7 @@ This website, and [[CoThinking]]'s next door: two sites built from one shared co
 
 ## How it works
 
-Both sites are Astro, in one repository, and share one package for everything but their content and their own views. The content is Markdown, edited by hand. Styling is Tailwind v4, with every colour one `light-dark()` token, so there is no dark-mode variant anywhere. A push to `main` runs the checks and tests, then deploys each site to Cloudflare Workers. The only server code is cothink.ing's enquiry form.
+Both sites are Astro, in one repository, and share one package for everything but their content and their own views. The content is Markdown, edited by hand. Styling is Tailwind v4, with every colour one `light-dark()` token, so there is no dark-mode variant anywhere. A push to `main` runs the checks and tests, then deploys each site to Cloudflare Workers. The only server code is cothinking.com.my's enquiry form.
 
 The terminal touches stay from earlier versions: vim keys, a status line drawn like my tmux bar, archives as `ls -l` rows.
 

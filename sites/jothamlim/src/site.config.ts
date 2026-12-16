@@ -1,7 +1,7 @@
 // jothamlim.com: what the garden needs to know about the site (the shape is
 // garden/lib/site.ts), and the site's own settings.
 import type { SiteConfig } from '@garden/lib/site.ts';
-// The business line is cothink.ing's, written once there. Relative: astro.config.mjs loads this file before the
+// The business line is cothinking.com.my's, written once there. Relative: astro.config.mjs loads this file before the
 // aliases exist.
 import { businessLine } from '../../cothinking/src/lib/contact.ts';
 
@@ -62,7 +62,7 @@ export const site = {
     ],
     header: [
       { title: 'Portfolio', url: '/projects' },
-      { title: 'Work with me', url: 'https://cothink.ing' },
+      { title: 'Work with me', url: 'https://cothinking.com.my' },
     ],
     footer: [],
   },
@@ -71,8 +71,8 @@ export const site = {
   redirects: {
     '/about': '/',
     '/connect': '/',
-    '/cothinking': 'https://cothink.ing',
-    '/projects/ultimate-circle': 'https://cothink.ing/work/ultimate-circle',
+    '/cothinking': 'https://cothinking.com.my',
+    '/projects/ultimate-circle': 'https://cothinking.com.my/work/ultimate-circle',
     '/web-development': '/projects',
     // Notes that became essays.
     '/notes/changing-jobs-for-the-eighth-time': '/essays/changing-jobs-for-the-eighth-time',
@@ -80,7 +80,7 @@ export const site = {
     '/notes/the-most-correct-stance-on-ai': '/essays/the-most-correct-stance-on-ai',
     '/notes/writing-shorter': '/essays/writing-shorter',
   },
-  otherSite: { name: 'CoThinking', url: 'https://cothink.ing', folder: 'cothinking' },
+  otherSite: { name: 'CoThinking', url: 'https://cothinking.com.my', folder: 'cothinking' },
   seo: {
     defaultDescription:
       "Hi! I'm Jotham, Head of Global Marketing at Moojing, a certified career coach, and I run CoThinking, my web, IT and marketing practice. I write about marketing, tech and work.",
