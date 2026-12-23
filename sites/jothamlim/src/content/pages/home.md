@@ -16,7 +16,7 @@ seo:
 
 **See my work:** the [[Projects|portfolio]] has my campaigns, websites, videos and writing, and my [[Resume|resume]] is one page.
 
-I work full time as the Head of Global Marketing at a China-based market-intelligence company, handling end-to-end B2B marketing campaigns, pipeline & infrastructure. I work part-time as a [National Board Certified Health & Wellness Coach (NBC-HWC)](https://www.credly.com/badges/e890b57b-7530-4c5a-ae3e-4fb7c31773ba) at [HealthyGamer](https://coaching.healthygamer.gg), specialising in career coaching. I also run [[CoThinking]], my web, IT and marketing practice for small businesses.
+I work full time as the Head of Global Marketing at a China-based market-intelligence company, handling end-to-end B2B marketing campaigns, pipeline & infrastructure. I work part-time as a [National Board Certified Health & Wellness Coach (NBC-HWC)](https://www.credly.com/badges/e890b57b-7530-4c5a-ae3e-4fb7c31773ba) at [HealthyGamer](https://coaching.healthygamer.gg), specialising in career coaching. I also run [CoThinking](https://cothinking.com.my), my web, IT and marketing practice for small businesses.
 
 In the evenings, I join fitness classes at [GRIT Nation](https://www.instagram.com/gritnationsubang/?hl=en) or jog at a nearby park. Occasionally, I take part in dragon boat races, Hyrox and the odd Redline competition (see [[Sports]]). But most of my time goes into tinkering with Linux, building with Laravel and learning computer science.
 

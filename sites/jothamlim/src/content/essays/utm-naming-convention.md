@@ -84,4 +84,4 @@ Use the same source and campaign names in your WhatsApp reference codes; see [[H
 
 As Head of Global Marketing at Moojing, a China-based market-intelligence company, I turned five industry reports into 22 blog articles and 42 LinkedIn posts. With 64 pieces from one source, the question becomes which report and which format brought people in. Only consistent tags answer it: the report in the campaign name, the format in `utm_content`.
 
-For a digital identity-verification platform, I built a marketing site that tracks demo requests. Consistent tags show which channel sent the requests sales wanted, provided someone answers them quickly; see [[Speed to lead: why the first reply decides the deal|speed to lead]].
+For a digital identity-verification platform, I built a marketing site that tracks demo requests. Consistent tags show which channel sent the requests sales wanted, provided someone answers them quickly; see [speed to lead](https://cothinking.com.my/wiki/speed-to-lead).

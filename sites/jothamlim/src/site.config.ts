@@ -1,9 +1,6 @@
 // jothamlim.com: what the garden needs to know about the site (the shape is
 // garden/lib/site.ts), and the site's own settings.
 import type { SiteConfig } from '@garden/lib/site.ts';
-// The business line is cothinking.com.my's, written once there. Relative: astro.config.mjs loads this file before the
-// aliases exist.
-import { businessLine } from '../../cothinking/src/lib/contact.ts';
 
 export const site = {
   name: 'Jotham Lim',
@@ -12,7 +9,9 @@ export const site = {
   lang: 'en',
   logo: '/media/profile-400.jpg',
   favicon: '/favicon.svg',
-  footerText: businessLine,
+  // The business line, as cothinking.com.my's footer has it (its src/lib/contact.ts): keep the two in step.
+  footerText:
+    'Thinkers Collective Enterprise (trading as CoThinking), Petaling Jaya, Selangor · SSM 202503229808 (PG0575749-P) · WhatsApp: 017-642 1337',
   collections: {
     pages: { title: 'Pages', order: 'order' },
     essays: { title: 'Essays', landing: 'essays', article: true, feed: true, order: 'date', graphColour: 1 },
@@ -80,7 +79,7 @@ export const site = {
     '/notes/the-most-correct-stance-on-ai': '/essays/the-most-correct-stance-on-ai',
     '/notes/writing-shorter': '/essays/writing-shorter',
   },
-  otherSite: { name: 'CoThinking', url: 'https://cothinking.com.my', folder: 'cothinking' },
+  otherSite: { name: 'CoThinking', url: 'https://cothinking.com.my' },
   seo: {
     defaultDescription:
       "Hi! I'm Jotham, Head of Global Marketing at Moojing, a certified career coach, and I run CoThinking, my web, IT and marketing practice. I write about marketing, tech and work.",

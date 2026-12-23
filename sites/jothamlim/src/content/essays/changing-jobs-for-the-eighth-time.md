@@ -9,7 +9,7 @@ image: ../../assets/media/essays/changing-jobs-for-the-eighth-time/changing-jobs
 
 *Where Am I Heading?*
 
-I’m currently embarking on a new venture, [[CoThinking]], a marketing firm specialising in the B2B tech marketing sector.
+I’m currently embarking on a new venture, [CoThinking](https://cothinking.com.my), a marketing firm specialising in the B2B tech marketing sector.
 
 My return to Innov8tif is a transitionary measure, with the management there providing substantial support to help with the company launch.
 
