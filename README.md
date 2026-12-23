@@ -1,5 +1,13 @@
 # cothinking-astro
 
+> **This repository has moved.** Each site has its own repository now:
+>
+> - jothamlim.com: [Jotham-LEC/jothamlim.com-astro](https://github.com/Jotham-LEC/jothamlim.com-astro)
+> - cothinking.com.my: [Jotham-LEC/cothinking.com.my-astro](https://github.com/Jotham-LEC/cothinking.com.my-astro)
+>
+> Nothing deploys from here since 2026-12-23 (its Deploy workflow is disabled). What follows describes the
+> repository as it was: two sites in one npm workspace.
+
 The source of [jothamlim.com](https://jothamlim.com) and
 [cothinking.com.my](https://cothinking.com.my): two [Astro](https://astro.build) sites
 that share one layer of code, `packages/garden`.
