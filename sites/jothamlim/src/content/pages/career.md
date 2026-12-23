@@ -26,7 +26,7 @@ My one-page resume is on [[Resume]], as a PDF to download.
 
 ## Portfolio
 
-My [[Projects|portfolio]] shows the work by kind: campaigns, websites, videos, writing, marketing systems and open source. Client websites and IT are through [[CoThinking]] (see [[Ultimate Circle]]).
+My [[Projects|portfolio]] shows the work by kind: campaigns, websites, videos, writing, marketing systems and open source. Client websites and IT are through [CoThinking](https://cothinking.com.my) (see [Ultimate Circle](https://cothinking.com.my/work/ultimate-circle)).
 
 ## Education
 

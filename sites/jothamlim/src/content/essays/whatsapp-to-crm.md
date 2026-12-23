@@ -62,7 +62,7 @@ Use the words of your `utm_source` and `utm_campaign` values, so the WhatsApp an
 2. **A messaging tool on the API.** Most CRMs sold in Malaysia have a WhatsApp integration or work with a shared-inbox tool that does. A new chat creates or matches a contact, the conversation sits on the record, and leads are assigned by rule.
 3. **Your own integration.** The API's webhooks deliver each incoming message to your system. A message from a Click to WhatsApp ad carries a [`referral` object](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview/) with the ad's ID (`source_id`), a link to the ad, and a click ID (`ctwa_clid`): better attribution than any prefilled code.
 
-If you reply within 24 hours to a message from a Click to WhatsApp ad, a [free entry point window](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) opens for 72 hours, in which every message is free. Another reason to reply quickly; see [[Speed to lead: why the first reply decides the deal|speed to lead]].
+If you reply within 24 hours to a message from a Click to WhatsApp ad, a [free entry point window](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) opens for 72 hours, in which every message is free. Another reason to reply quickly; see [speed to lead](https://cothinking.com.my/wiki/speed-to-lead).
 
 ## Where to start
 
@@ -72,7 +72,7 @@ For a team of 11 to 50 with one sales number:
 2. Use the Business app with labels and daily logging for the first month. Count the chats.
 3. Tag every WhatsApp button and QR code, and make lead source a required CRM field.
 4. Move to a tool on the API when one person cannot log the day's chats properly, or when you run Click to WhatsApp ads.
-5. Write down who can read the chats. They hold personal data, and the [[PDPA amendments: what sales and marketing teams must change|amended PDPA]] cares where it lives.
+5. Write down who can read the chats. They hold personal data, and the [amended PDPA](https://cothinking.com.my/wiki/pdpa-for-marketing-and-sales) cares where it lives.
 
 ## What I have seen
 

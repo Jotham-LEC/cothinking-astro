@@ -11,7 +11,7 @@ ai: assisted
 image: ../../assets/media/projects/jothamlim-com/home.webp
 ---
 
-This website, and [[CoThinking]]'s next door: two sites built from one shared codebase. This one is my digital garden, where pages link to each other as notes do. cothinking.com.my is the business site of my web, IT and marketing practice.
+This website, and [CoThinking](https://cothinking.com.my)'s next door: two sites built from one shared codebase. This one is my digital garden, where pages link to each other as notes do. cothinking.com.my is the business site of my web, IT and marketing practice.
 
 ![The home page of jothamlim.com: the site's pages on the left, my profile in the middle, and a graph of linked pages on the right](../../assets/media/projects/jothamlim-com/home.webp)
 
